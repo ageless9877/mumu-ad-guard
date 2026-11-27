@@ -1,0 +1,35 @@
+﻿MuMu 广告屏蔽 —— 给别人用的说明
+========================================
+
+【它做什么】
+MuMu 模拟器右下角会弹游戏广告（约 400x234 的小窗）。这个小工具在你
+用快捷方式打开 MuMu 时自动跟着启动，把广告窗口隐藏掉；MuMu 关闭后
+它自己退出，后台不留进程。不修改 MuMu 文件，不结束 MuMu 进程。
+
+【怎么用】
+1. 把整个文件夹解压到任意位置，例如 任意目录\MuMu广告屏蔽
+   （不要只复制 exe，脚本和它放在一起才行）
+2. 双击 安装.cmd
+   · 看到“已接管快捷方式：…\MuMu模拟器.lnk”就是成功
+   · 如果提示“接管失败”，右键 安装.cmd → 以管理员身份运行再试一次
+3. 以后照常用开始菜单里的「MuMu模拟器」打开模拟器，不需要做别的
+4. 想确认生效：看日志 %LOCALAPPDATA%\MuMuAdGuard\guard.log
+   正常会有“检测到 MuMu 已启动，开始工作”
+
+【怎么卸载】
+双击 卸载.cmd。会把快捷方式还原成原来的 MuMu 主程序，
+并结束守护进程，之后广告就恢复原样。
+
+【注意】
+· 只对“从被接管的快捷方式启动的 MuMu”有效。直接双击
+  MuMu 安装目录\nx_main\MuMuNxMain.exe 不会带守护。
+· 安装脚本会接管开始菜单、桌面、任务栏里指向 MuMu 主程序的快捷方式
+  （MuMuNxMain.exe / MuMuPlayer.exe 等），原参数和图标都会保留。
+· 需要 Windows 10/11（自带 .NET Framework 4.x 和 PowerShell 5.1），
+  不需要管理员权限（除非 MuMu 快捷方式在“所有用户”的开始菜单里）。
+· MuMu 升级后如果重建了快捷方式，重新运行一次 安装.cmd 即可。
+· 如果 MuMu 换了大版本、广告窗口样式变了（类名不再是 Qt5 开头），
+  可能识别不到，需要改 src\MuMuAdGuard.cs 后运行 build.ps1 重新生成。
+· exe 没有数字签名，个别杀毒软件可能提示；确认来源可信后加信任即可。
+· 这台机器上验证过的 MuMu：MuMuPlayer（nx_main，进程 MuMuNxMain /
+  MuMuNxService / MuMuNxDevice），广告窗口类 Qt5156QWindowToolSaveBits。
